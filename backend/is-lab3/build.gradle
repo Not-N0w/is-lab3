@@ -67,5 +67,6 @@ dependencies {
             requireCapability('org.ehcache:ehcache-jakarta')
         }
     }
+    implementation 'io.minio:minio:9.0.4'
 }
 

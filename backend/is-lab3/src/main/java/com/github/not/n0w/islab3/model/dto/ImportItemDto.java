@@ -11,4 +11,5 @@ public class ImportItemDto {
     private ImportStatus status;
     private Integer objectsCount;
     private String username;
+    private boolean hasFile;
 }

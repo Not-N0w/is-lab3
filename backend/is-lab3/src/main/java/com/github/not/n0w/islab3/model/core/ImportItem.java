@@ -24,7 +24,10 @@ public class ImportItem {
     @Column(name = "objects_count")
     private Integer objectsCount;
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @Column(name = "object_key")
+    private String objectKey;
+
+    @ManyToOne
     @JoinColumn(name = "user_id")
     private UserEntity user;
 }

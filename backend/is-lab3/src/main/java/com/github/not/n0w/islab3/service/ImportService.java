@@ -6,7 +6,9 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 
 public interface ImportService {
-    void importFile(MultipartFile file, String username);
-    void recordFailedImport(String username);
+    Integer prepareImport(String username);
+    void importFile(MultipartFile file, Integer id);
+    void recordFailedImport(Integer id);
+    byte[] downloadFile(Integer id, String username);
     List<ImportItemDto> getHistoryByUsername(String username);
 }
