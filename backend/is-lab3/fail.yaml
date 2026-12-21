@@ -1,31 +1,31 @@
 coordinates:
-  - x: 10
+  - x: 101
     y: 20
-  - x: 10
+  - x: 103
     y: 15
 
 locations:
   - x: 1.5
-    y: 2.5
-    z: 3.5
-    name: "North campus"
-  - x: 4.5
-    y: 5.5
-    z: 6.5
-    name: "South campus"
+    y: 23.5
+    z: 13.5
+    name: "Northas campus"
+  - x: 4.54
+    y: 51.5
+    z: 16.5
+    name: "Souasth campus"
 
 persons:
-  - name: "Alice"
+  - name: "Alasice"
     eyeColor: BLUE
     hairColor: RED
     location:
-      x: 1.5
-      y: 2.5
-      z: 3.5
-      name: "North campus"
+      x: 21.5
+      y: 32.5
+      z: 43.5
+      name: "Nor1th campus"
     height: 170.5
     nationality: USA
-  - name: "Bob"
+  - name: "B3ob"
     eyeColor: ORANGE
     hairColor: WHITE
     locationId: 30
@@ -39,33 +39,33 @@ disciplines:
     practiceHours: 24
 
 labWorks:
-  - name: "Sorting study"
+  - name: "Sorhgfting study"
     coordinates:
-      x: 10
-      y: 20
+      x: 103
+      y: 210
     discipline:
       name: "Algorithms"
       practiceHours: 32
     author:
-      name: "Alice"
+      name: "Al123ice"
       eyeColor: BLUE
       hairColor: RED
       location:
         x: 1.5
         y: 2.5
         z: 3.5
-        name: "North campus1"
-      height: 170.5
+        name: "No14rth campus1"
+      height: 17014.5
       nationality: USA
-    description: "Compare sorting algorithms"
+    description: "Compare 14sorting algorithms"
     difficulty: HARD
     minimalPoint: 25.0
     tunedInWorks: 3
-  - name: "SQL practice"
+  - name: "SQL41 practice"
     coordinatesId: 30
     disciplineId: 31
     authorId: 32
-    description: "Relational query exercises"
+    description: "Relati14onal query exercises"
     difficulty: VERY_EASY
     minimalPoint: 18.5
     tunedInWorks: 2

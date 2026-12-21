@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-URL="http://localhost:8080/api/auth/public/register"
+URL="http://localhost:18084/api/auth/public/register"
 OUT="users.csv"
 
 echo "username,password" > "$OUT"

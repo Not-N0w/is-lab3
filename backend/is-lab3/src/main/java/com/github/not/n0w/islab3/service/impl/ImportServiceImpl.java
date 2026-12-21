@@ -1,5 +1,6 @@
 package com.github.not.n0w.islab3.service.impl;
 
+import com.github.not.n0w.islab3.exception.FileStorageException;
 import com.github.not.n0w.islab3.exception.ImportException;
 import com.github.not.n0w.islab3.exception.NotFoundException;
 import com.github.not.n0w.islab3.model.ImportFileContent;
@@ -14,6 +15,8 @@ import io.minio.GetObjectArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
 import io.minio.RemoveObjectArgs;
+import io.minio.errors.ErrorResponseException;
+import io.minio.errors.MinioException;
 import jakarta.persistence.CacheRetrieveMode;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -30,6 +33,7 @@ import tools.jackson.dataformat.yaml.YAMLFactory;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -117,8 +121,11 @@ public class ImportServiceImpl implements ImportService {
                     .stream(new ByteArrayInputStream(data), (long) data.length, -1L)
                     .contentType("application/yaml")
                     .build());
-        } catch (Exception e) {
-            throw new IllegalStateException("Cannot upload import file", e);
+        } catch (MinioException | IllegalStateException e) {
+            throw new FileStorageException("File storage is unavailable. Import cancelled. Please try again later.", e);
+        }
+        if ("fail.yaml".equals(file.getOriginalFilename())) {
+            throw new RuntimeException("Simulated business logic failure");
         }
 
         item.setStatus(ImportStatus.SUCCESS);
@@ -137,7 +144,8 @@ public class ImportServiceImpl implements ImportService {
                     .bucket(bucket).object(item.getObjectKey()).build());
             item.setObjectKey(null);
         } catch (Exception e) {
-            log.warn("Cannot remove file for import {}", id, e);
+            log.warn("MinIO cleanup for import {} will be retried: {}", id, e.getMessage());
+            log.debug("MinIO cleanup failed for import {}", id, e);
         }
     }
 
@@ -152,8 +160,11 @@ public class ImportServiceImpl implements ImportService {
         try (var stream = minioClient.getObject(GetObjectArgs.builder()
                 .bucket(bucket).object(item.getObjectKey()).build())) {
             return stream.readAllBytes();
-        } catch (Exception e) {
-            throw new IllegalStateException("Cannot download import file", e);
+        } catch (MinioException | IllegalStateException | IOException e) {
+            if (e instanceof ErrorResponseException response && "NoSuchKey".equals(response.errorResponse().code())) {
+                throw new NotFoundException("Import file not found");
+            }
+            throw new FileStorageException("File storage is unavailable. Please try downloading the file again later.", e);
         }
     }
 

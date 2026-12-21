@@ -9,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -23,7 +22,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse authenticate(String username, String password) {
         try {
             authManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-        } catch (AuthenticationException e) {
+        } catch (BadCredentialsException e) {
             throw new BadCredentialsException("Wrong username or password");
         }
         return jwtService.generateTokens(userService.getUserByUsername(username));
