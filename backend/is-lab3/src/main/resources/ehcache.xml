@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.ehcache.org/v3">
+
+    <cache-template name="default">
+        <expiry>
+            <ttl unit="minutes">10</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">1000</heap>
+        </resources>
+    </cache-template>
+
+    <cache alias="discipline" uses-template="default"/>
+    <cache alias="coordinates" uses-template="default"/>
+    <cache alias="location" uses-template="default"/>
+    <cache alias="person" uses-template="default"/>
+    <cache alias="labWork" uses-template="default"/>
+
+</config>
