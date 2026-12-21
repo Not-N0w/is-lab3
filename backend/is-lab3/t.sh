@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 
-BASE_URL="${1:-http://localhost:8080}"
+BASE_URL="${1:-http://localhost:18084}"
 USERNAME="${2:-test}"
 PASSWORD="${3:-test}"
 COUNT="${4:-1000}"
