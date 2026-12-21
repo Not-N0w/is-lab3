@@ -62,6 +62,10 @@ dependencies {
 
     implementation 'org.hibernate.orm:hibernate-jcache:7.4.11.Final'
 
-    implementation('org.ehcache:ehcache:3.11.1')
+    implementation('org.ehcache:ehcache:3.11.1') {
+        capabilities {
+            requireCapability('org.ehcache:ehcache-jakarta')
+        }
+    }
 }
 

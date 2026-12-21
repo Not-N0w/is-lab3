@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.io.Serializable;
@@ -12,6 +14,8 @@ import java.io.Serializable;
 @Entity
 @Data
 @Builder
+@Cache(usage = CacheConcurrencyStrategy.NONSTRICT_READ_WRITE,
+        region = "labWork")
 @NoArgsConstructor
 @AllArgsConstructor
 public class LabWork implements Serializable {

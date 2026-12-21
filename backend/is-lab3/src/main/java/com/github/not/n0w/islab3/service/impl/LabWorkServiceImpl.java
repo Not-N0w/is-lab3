@@ -12,6 +12,9 @@ import com.github.not.n0w.islab3.model.ext.MinimalPointCount;
 import com.github.not.n0w.islab3.model.ext.MinimalPointGroup;
 import com.github.not.n0w.islab3.repository.LabWorkRepository;
 import com.github.not.n0w.islab3.service.*;
+import jakarta.persistence.CacheRetrieveMode;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.CannotAcquireLockException;
@@ -37,6 +40,9 @@ public class LabWorkServiceImpl implements LabWorkService {
     private final DisciplineService disciplineService;
     private final CoordinatesService coordinatesService;
     private final LocationService locationService;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private String normalizeName(String name) {
         return name == null ? null : name.strip().toLowerCase(Locale.ROOT);
@@ -122,6 +128,8 @@ public class LabWorkServiceImpl implements LabWorkService {
     @Transactional(isolation = Isolation.SERIALIZABLE)
     @Override
     public Integer createLabWork(LabWorkRequestDto labWorkDto) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         LabWork labWork = mapLabWorkRequestDtoToLabWork(labWorkDto);
         checkUniqueNames(List.of(labWork), null);
         validateNewAuthors(List.of(labWork));
@@ -147,6 +155,8 @@ public class LabWorkServiceImpl implements LabWorkService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void deleteLabWork(Integer id, boolean isDeleteStrategy) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         LabWork labWork = getLabWorkById(id);
         Coordinates coordinates = labWork.getCoordinates();
         Discipline discipline = labWork.getDiscipline();
@@ -172,6 +182,8 @@ public class LabWorkServiceImpl implements LabWorkService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updateLabWork(LabWorkRequestDto dto, Integer id, boolean isDeleteStrategy) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         LabWork labWork = getLabWorkById(id);
         Coordinates oldCoordinates = labWork.getCoordinates();
         Discipline oldDiscipline = labWork.getDiscipline();

@@ -8,6 +8,9 @@ import com.github.not.n0w.islab3.model.dto.LocationRequestDto;
 import com.github.not.n0w.islab3.repository.LocationRepository;
 import com.github.not.n0w.islab3.repository.PersonRepository;
 import com.github.not.n0w.islab3.service.LocationService;
+import jakarta.persistence.CacheRetrieveMode;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.CannotAcquireLockException;
@@ -29,6 +32,8 @@ import java.util.Set;
 public class LocationServiceImpl implements LocationService {
     private final LocationRepository locationRepository;
     private final PersonRepository personRepository;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private record CoordinatesKey(String x, String y, String z) {}
 
@@ -81,6 +86,8 @@ public class LocationServiceImpl implements LocationService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public Integer createLocation(LocationRequestDto locationDto) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         Location location = Location.builder()
                 .x(locationDto.getX())
                 .y(locationDto.getY())
@@ -110,6 +117,8 @@ public class LocationServiceImpl implements LocationService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updateLocation(LocationRequestDto location, Integer id) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         Location locationEntity = getLocationById(id);
         Location candidate = Location.builder()
                 .x(location.getX())

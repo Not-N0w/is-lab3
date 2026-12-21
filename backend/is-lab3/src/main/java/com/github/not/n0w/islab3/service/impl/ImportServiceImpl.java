@@ -9,6 +9,9 @@ import com.github.not.n0w.islab3.model.core.ImportItem;
 import com.github.not.n0w.islab3.model.core.ImportStatus;
 import com.github.not.n0w.islab3.repository.ImportItemRepository;
 import com.github.not.n0w.islab3.service.*;
+import jakarta.persistence.CacheRetrieveMode;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -40,6 +43,9 @@ public class ImportServiceImpl implements ImportService {
     private final ImportItemRepository importItemRepository;
     private final Validator validator;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     private void saveImportItem(String username, ImportFileContent content, boolean isSuccess) {
         UserEntity user = userService.getUserByUsername(username);
         Integer count = (content != null ? content.getCount() : Integer.valueOf(0));
@@ -68,6 +74,8 @@ public class ImportServiceImpl implements ImportService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void importFile(MultipartFile file, String username) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         String data;
         try {
             data = new String(file.getBytes(), StandardCharsets.UTF_8);

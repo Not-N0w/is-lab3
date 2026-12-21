@@ -11,6 +11,9 @@ import com.github.not.n0w.islab3.repository.LabWorkRepository;
 import com.github.not.n0w.islab3.repository.PersonRepository;
 import com.github.not.n0w.islab3.service.LocationService;
 import com.github.not.n0w.islab3.service.PersonService;
+import jakarta.persistence.CacheRetrieveMode;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.CannotAcquireLockException;
@@ -33,6 +36,8 @@ public class PersonServiceImpl implements PersonService {
     private final PersonRepository personRepository;
     private final LabWorkRepository labWorkRepository;
     private final LocationService locationService;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private record PersonProfile(String name, Country nationality, Float x, Float y, Double z) {}
 
@@ -114,6 +119,8 @@ public class PersonServiceImpl implements PersonService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public Integer createPerson(PersonRequestDto personDto) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         Person person = mapPerson(personDto);
         validateNewPersons(List.of(person));
         return personRepository.save(person).getId();
@@ -144,6 +151,8 @@ public class PersonServiceImpl implements PersonService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void deletePerson(Integer id, boolean isDeleteStrategy) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         Person person = getPersonById(id);
         if (!labWorkRepository.findAllByAuthor_Id(id).isEmpty()) {
             throw new ConflictException("Person with id=" + id + " is an author of lab works. Reassign them first");
@@ -161,6 +170,8 @@ public class PersonServiceImpl implements PersonService {
     @Override
     @Transactional(isolation = Isolation.SERIALIZABLE)
     public void updatePerson(PersonRequestDto person, Integer id, boolean isDeleteStrategy) {
+        entityManager.setProperty("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS);
+
         Person personEntity = getPersonById(id);
         Location oldLocation = personEntity.getLocation();
         Location location = resolveLocation(person);
