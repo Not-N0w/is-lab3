@@ -1,4 +1,3 @@
-
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(255) NOT NULL UNIQUE,
@@ -7,11 +6,17 @@ CREATE TABLE users (
 );
 
 CREATE TABLE import_item (
-    id SERIAL,
-    status VARCHAR(30),
-    user_id INTEGER REFERENCES users(id) ON DELETE RESTRICT,
-    objects_count INTEGER CHECK(objects_count >= 0)
+    id SERIAL PRIMARY KEY,
+    status VARCHAR(30) NOT NULL CHECK (status IN ('PENDING', 'SUCCESS', 'FAILED')),
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    objects_count INTEGER NOT NULL DEFAULT 0 CHECK (objects_count >= 0),
+    object_key VARCHAR(255) UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (status = 'FAILED' OR object_key IS NOT NULL)
 );
+
+CREATE INDEX import_item_recovery_idx ON import_item (status, created_at)
+    WHERE status IN ('PENDING', 'FAILED') AND object_key IS NOT NULL;
 
 CREATE TABLE roles (
    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -49,7 +54,7 @@ CREATE TABLE person (
 );
 
 CREATE TABLE lab_work (
-    id BIGSERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL CHECK (name <> ''),
     coordinates_id INTEGER NOT NULL REFERENCES coordinates(id) ON DELETE RESTRICT,
     creation_date TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,

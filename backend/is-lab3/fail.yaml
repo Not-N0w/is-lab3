@@ -1,0 +1,71 @@
+coordinates:
+  - x: 101
+    y: 20
+  - x: 103
+    y: 15
+
+locations:
+  - x: 1.5
+    y: 23.5
+    z: 13.5
+    name: "Northas campus"
+  - x: 4.54
+    y: 51.5
+    z: 16.5
+    name: "Souasth campus"
+
+persons:
+  - name: "Alasice"
+    eyeColor: BLUE
+    hairColor: RED
+    location:
+      x: 21.5
+      y: 32.5
+      z: 43.5
+      name: "Nor1th campus"
+    height: 170.5
+    nationality: USA
+  - name: "B3ob"
+    eyeColor: ORANGE
+    hairColor: WHITE
+    locationId: 30
+    height: 182.0
+    nationality: SPAIN
+
+disciplines:
+  - name: "Algorithms"
+    practiceHours: 32
+  - name: "Databases"
+    practiceHours: 24
+
+labWorks:
+  - name: "Sorhgfting study"
+    coordinates:
+      x: 103
+      y: 210
+    discipline:
+      name: "Algorithms"
+      practiceHours: 32
+    author:
+      name: "Al123ice"
+      eyeColor: BLUE
+      hairColor: RED
+      location:
+        x: 1.5
+        y: 2.5
+        z: 3.5
+        name: "No14rth campus1"
+      height: 17014.5
+      nationality: USA
+    description: "Compare 14sorting algorithms"
+    difficulty: HARD
+    minimalPoint: 25.0
+    tunedInWorks: 3
+  - name: "SQL41 practice"
+    coordinatesId: 30
+    disciplineId: 31
+    authorId: 32
+    description: "Relati14onal query exercises"
+    difficulty: VERY_EASY
+    minimalPoint: 18.5
+    tunedInWorks: 2

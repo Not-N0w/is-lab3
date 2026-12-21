@@ -4,9 +4,10 @@ import { environment } from '../environment';
 
 export interface ImportItemDto {
   id: number;
-  status: 'SUCCESS' | 'FAILED';
+  status: 'PENDING' | 'SUCCESS' | 'FAILED';
   objectsCount: number | null;
   username: string;
+  hasFile: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -22,5 +23,9 @@ export class ImportService {
 
   getHistory() {
     return this.http.get<ImportItemDto[]>(`${this.url}/history`);
+  }
+
+  download(id: number) {
+    return this.http.get(`${this.url}/${id}/file`, { responseType: 'blob' });
   }
 }
