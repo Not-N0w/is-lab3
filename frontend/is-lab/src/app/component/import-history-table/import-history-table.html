@@ -25,6 +25,7 @@
                           [showMatchModes]="false" [showOperator]="false" [showAddButton]="false" />
         </div>
       </th>
+      <th>File</th>
     </tr>
   </ng-template>
 
@@ -34,10 +35,18 @@
       <td><p-tag [severity]="statusTagSeverity(item.status)" [value]="item.status" /></td>
       <td>{{ item.username }}</td>
       <td>{{ item.status === 'SUCCESS' ? item.objectsCount : '—' }}</td>
+      <td>
+        @if (item.hasFile) {
+          <p-button icon="pi pi-download" [text]="true" [rounded]="true"
+                    ariaLabel="Download YAML" (onClick)="download(item.id)" />
+        } @else {
+          —
+        }
+      </td>
     </tr>
   </ng-template>
 
   <ng-template pTemplate="emptymessage">
-    <tr><td colspan="4">No records found</td></tr>
+    <tr><td colspan="5">No records found</td></tr>
   </ng-template>
 </p-table>
