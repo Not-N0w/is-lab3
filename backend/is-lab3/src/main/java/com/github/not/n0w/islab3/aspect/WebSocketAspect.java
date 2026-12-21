@@ -28,11 +28,11 @@ public class WebSocketAspect {
     }
 
     @AfterReturning(
-            "(execution(public * com.github.not.n0w.islab2.service..*.create*(..)) || " +
-                    "execution(public * com.github.not.n0w.islab2.service..*.update*(..)) || " +
-                    "execution(public * com.github.not.n0w.islab2.service..*.delete*(..)) || " +
-                    "execution(public * com.github.not.n0w.islab2.service..*.add*(..))) && " +
-                    "!within(com.github.not.n0w.islab2.service.impl.UserServiceImpl)"
+            "(execution(public * com.github.not.n0w.islab3.service..*.create*(..)) || " +
+                    "execution(public * com.github.not.n0w.islab3.service..*.update*(..)) || " +
+                    "execution(public * com.github.not.n0w.islab3.service..*.delete*(..)) || " +
+                    "execution(public * com.github.not.n0w.islab3.service..*.add*(..))) && " +
+                    "!within(com.github.not.n0w.islab3.service.impl.UserServiceImpl)"
     )
     public void wsNotify(JoinPoint joinPoint) throws Throwable {
         String wsType = wsType(joinPoint);
